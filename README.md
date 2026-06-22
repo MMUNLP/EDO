@@ -112,7 +112,7 @@ If you are using the repository for a fresh run, a practical order is:
 5. inspect the saved Pareto plots and summary CSVs.
 
 ## Citation
-
+Xia Cui, Ziyi Huang, and Nishanthi Rupika Abeynayake. Ensemble diversity optimization for subjective supervision. In Proceedings of the Forty-second Conference on Uncertainty in Artificial Intelligence, Proceedings of Machine Learning Research, page (In Press). PMLR, 17–21 Aug 2026.
 
 ```bibtex
 @inproceedings{cui_ensemble_2026,
