@@ -1,9 +1,9 @@
 # Ensemble Diversity Optimization (EDO)
 
-EDO is a research codebase for the paper *Ensemble Diversity Optimization for Subjective Supervision*. It implements a two-stage pipeline for subjective text classification:
+EDO is a codebase for the paper *Ensemble Diversity Optimization for Subjective Supervision* at UAI2026. It implements a two-stage pipeline for subjective text classification:
 
 1. Train diverse transformer-based ensemble members.
-2. Optimize how those members are combined with a differentiable ensemble objective that balances task performance, calibration, and diversity.
+2. Optimize how those members are combined with a differentiable ensemble objective that balances task performance, calibration and diversity.
 
 The repository is organized around the experiment workflow used in the paper:
 
@@ -122,7 +122,6 @@ If you are using the repository for a fresh run, a practical order is:
 
 ## Citation
 
-If you use this code or build on the method, please cite the publication below.
 
 ```bibtex
 @inproceedings{cui_ensemble_2026,
