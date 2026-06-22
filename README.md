@@ -34,27 +34,18 @@ data_processed.zip     Processed CSV data used in the WEL-style pipeline
 data_unprocessed.zip   Original JSON data from the LeWiDi 2023 dataset
 ```
 
-## Requirements
+## To Install 
 
-The code is written for Python 3 and uses the following main packages:
-
-- `torch`
-- `transformers`
-- `optuna`
-- `pandas`
-- `numpy`
-- `scikit-learn`
-- `plotly`
-- `matplotlib`
-
-If you are running the training pipeline, a CUDA-capable GPU is strongly recommended.
+```
+pip install -r requirements.txt
+```
 
 ## Data Setup
 
 The repository includes data archives rather than unpacked datasets:
 
 - `data_unprocessed.zip` contains the original JSON data.
-- `data_processed.zip` contains CSV files produced by the preprocessing scripts.
+- `data_processed.zip` contains CSV files produced by the preprocessing scripts, from https://github.com/summer1278/mo-wel
 
 Typical usage is:
 
