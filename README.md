@@ -1,0 +1,140 @@
+# Ensemble Diversity Optimization (EDO)
+
+EDO is a research codebase for the paper *Ensemble Diversity Optimization for Subjective Supervision*. It implements a two-stage pipeline for subjective text classification:
+
+1. Train diverse transformer-based ensemble members.
+2. Optimize how those members are combined with a differentiable ensemble objective that balances task performance, calibration, and diversity.
+
+The repository is organized around the experiment workflow used in the paper:
+
+- `collect_info.py` prepares the dataset splits and annotator-level views.
+- `trainer_bert.py` trains individual transformer members and stores their predictions.
+- `EDO.py` learns and evaluates the ensemble composition.
+- `utils.py` provides shared metric and I/O helpers.
+
+## What EDO Does
+
+EDO learns ensemble weights and an effective ensemble size end-to-end with a Gumbel-Softmax relaxation. The objective combines:
+
+- a soft F1 surrogate,
+- class-weighted cross-entropy,
+- a reliability-weighted diversity term,
+- and L2 regularization.
+
+This makes the method useful for tasks where annotators disagree systematically and a single hard label does not capture the full target distribution.
+
+## Repository Layout
+
+```text
+collect_info.py        Data preprocessing from the original JSON files
+trainer_bert.py        Base transformer member training and prediction export
+EDO.py                 Ensemble optimization and evaluation
+utils.py               Shared metrics, data loading, and result utilities
+data_processed.zip     Processed CSV data used in the WEL-style pipeline
+data_unprocessed.zip   Original JSON data from the LeWiDi 2023 dataset
+```
+
+## Requirements
+
+The code is written for Python 3 and uses the following main packages:
+
+- `torch`
+- `transformers`
+- `optuna`
+- `pandas`
+- `numpy`
+- `scikit-learn`
+- `plotly`
+- `matplotlib`
+
+If you are running the training pipeline, a CUDA-capable GPU is strongly recommended.
+
+## Data Setup
+
+The repository includes data archives rather than unpacked datasets:
+
+- `data_unprocessed.zip` contains the original JSON data.
+- `data_processed.zip` contains CSV files produced by the preprocessing scripts.
+
+Typical usage is:
+
+1. Extract the archive you want to use into the project root.
+2. Make sure the expected folder structure matches what the scripts read, such as `data/`, `reports/`, `trained_models/`, and the dataset-specific folders used by `collect_info.py`.
+3. Run preprocessing if you need to regenerate CSVs from the JSON sources.
+
+The scripts expect the four datasets used in the paper:
+
+- `ArMIS`
+- `ConvAbuse`
+- `MD-Agreement`
+- `HS-Brexit`
+
+## Quick Start
+
+```bash
+python -m pip install -r requirements.txt
+```
+
+If you want a clean environment, create one first with your preferred tool (`venv`, `conda`, or similar), then install the dependencies above.
+
+## Workflow
+
+### 1. Prepare the data
+
+Use `collect_info.py` to convert the raw JSON inputs into CSVs and annotator-level files. The script includes helpers for:
+
+- train/dev split export,
+- test split export,
+- annotator-level label extraction,
+- and result aggregation.
+
+### 2. Train ensemble members
+
+`trainer_bert.py` trains the base transformer members and saves each model under `trained_models/`. It also exports member predictions for downstream ensemble optimization.
+
+The script uses Hugging Face models such as:
+
+- `bert-base-uncased` for the English datasets,
+- `aubmindlab/bert-base-arabertv2` for `ArMIS`.
+
+### 3. Optimize the ensemble
+
+`EDO.py` loads member predictions, optimizes ensemble weights and effective cardinality, and writes evaluation artifacts to `reports/` and `figs/`.
+
+Typical outputs include:
+
+- CSV summaries of optimization runs,
+- optimization history plots,
+- Pareto trade-off visualizations,
+- and the selected member indices and weights.
+
+## Reproducing the Paper
+
+The code in this repository is intended to reproduce the experiments in the paper by first training multiple weak or diverse members and then optimizing their combination with EDO. The exact hyperparameters used in the paper may need to be adapted to your hardware and data layout.
+
+If you are using the repository for a fresh run, a practical order is:
+
+1. preprocess the data,
+2. train the member models,
+3. export member predictions,
+4. run the EDO optimization,
+5. inspect the saved Pareto plots and summary CSVs.
+
+## Citation
+
+If you use this code or build on the method, please cite the publication below.
+
+```bibtex
+@inproceedings{cui_ensemble_2026,
+	series = {Proceedings of {Machine} {Learning} {Research}},
+	title = {Ensemble {Diversity} {Optimization} for {Subjective} {Supervision}},
+	abstract = {Subjective NLP tasks often exhibit systematic annotator disagreement, requiring models that represent uncertainty rather than collapse it. We introduce Ensemble Diversity Optimization (EDO), a prediction-space framework that jointly optimizes ensemble weights, effective cardinality, and calibration through a unified differentiable objective. Unlike prior work relying on fixed architectures or derivative-free search, EDO learns ensemble composition and size end-to-end via Gumbel-Softmax relaxation, while integrating a signed diversity term as a fixed, validation-tuned directional regularizer. This regularizer steers the joint optimization landscape, navigating the utility-calibration Pareto frontier and preventing ensemble collapse. EDO combines a soft F1 surrogate, class-weighted cross-entropy for imbalance, and reliability-weighted diversity to control intra-ensemble disagreement. Experiments on four subjective text-classification benchmarks (ArMIS, ConvAbuse, HS-Brexit, MD-Agreement) demonstrate that EDO substantially improves probabilistic calibration (reducing cross-entropy by over 40\% and lowering Brier score relative to Soft-CE, Soft-MD, Top-5 Voting and WEL) while maintaining competitive F1 and stronger alignment with annotator distributions. These results establish that jointly optimizing ensemble structure with a directional diversity regularizer offers an efficient, model-agnostic approach to capturing human subjectivity in supervised learning.},
+	booktitle = {Proceedings of the {Forty}-second {Conference} on {Uncertainty} in {Artificial} {Intelligence}},
+	publisher = {PMLR},
+	author = {Cui, Xia and Huang, Ziyi and Abeynayake, Nishanthi Rupika},
+	month = aug,
+	year = {2026},
+	pages = {(In Press)},
+}
+```
+
