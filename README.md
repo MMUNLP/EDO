@@ -44,8 +44,8 @@ pip install -r requirements.txt
 
 The repository includes data archives rather than unpacked datasets:
 
-- `data_unprocessed.zip` contains the original JSON data.
-- `data_processed.zip` contains CSV files produced by the preprocessing scripts, from https://github.com/summer1278/mo-wel
+- `data_unprocessed.zip` contains the original JSON data, from LeWiDi2023: https://le-wi-di.github.io/LeWiDi2023/
+- `data_processed.zip` contains CSV files produced by the preprocessing scripts, from WEL: https://github.com/summer1278/mo-wel
 
 Typical usage is:
 
