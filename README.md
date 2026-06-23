@@ -99,7 +99,7 @@ Typical outputs include:
 - Pareto trade-off visualizations,
 - and the selected member indices and weights.
 
-## Reproducing the Paper
+## Reproducing the Results
 
 The code in this repository is intended to reproduce the experiments in the paper by first training multiple weak or diverse members and then optimizing their combination with EDO. The exact hyperparameters used in the paper may need to be adapted to your hardware and data layout.
 
