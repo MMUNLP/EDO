@@ -112,19 +112,24 @@ If you are using the repository for a fresh run, a practical order is:
 5. inspect the saved Pareto plots and summary CSVs.
 
 ## Citation
-Xia Cui, Ziyi Huang, and Nishanthi Rupika Abeynayake. Ensemble diversity optimization for subjective supervision. In Proceedings of the Forty-second Conference on Uncertainty in Artificial Intelligence, Proceedings of Machine Learning Research, page (In Press). PMLR, 17–21 Aug 2026.
+Xia Cui, Ziyi Huang, and Nishanthi Rupika Abeynayake. Ensemble diversity optimization for subjective supervision. In Emilija Perkovi and Daniel Malinsky, editors, Proceedings of the 42nd Conference on Uncertainty in Artificial Intelligence, volume 337 of Proceedings of Machine Learning Research, pages 1357–1377. PMLR, 17–21 Aug 2026.
 
 ```bibtex
-@inproceedings{cui_ensemble_2026,
-	series = {Proceedings of {Machine} {Learning} {Research}},
-	title = {Ensemble {Diversity} {Optimization} for {Subjective} {Supervision}},
-	abstract = {Subjective NLP tasks often exhibit systematic annotator disagreement, requiring models that represent uncertainty rather than collapse it. We introduce Ensemble Diversity Optimization (EDO), a prediction-space framework that jointly optimizes ensemble weights, effective cardinality, and calibration through a unified differentiable objective. Unlike prior work relying on fixed architectures or derivative-free search, EDO learns ensemble composition and size end-to-end via Gumbel-Softmax relaxation, while integrating a signed diversity term as a fixed, validation-tuned directional regularizer. This regularizer steers the joint optimization landscape, navigating the utility-calibration Pareto frontier and preventing ensemble collapse. EDO combines a soft F1 surrogate, class-weighted cross-entropy for imbalance, and reliability-weighted diversity to control intra-ensemble disagreement. Experiments on four subjective text-classification benchmarks (ArMIS, ConvAbuse, HS-Brexit, MD-Agreement) demonstrate that EDO substantially improves probabilistic calibration (reducing cross-entropy by over 40\% and lowering Brier score relative to Soft-CE, Soft-MD, Top-5 Voting and WEL) while maintaining competitive F1 and stronger alignment with annotator distributions. These results establish that jointly optimizing ensemble structure with a directional diversity regularizer offers an efficient, model-agnostic approach to capturing human subjectivity in supervised learning.},
-	booktitle = {Proceedings of the {Forty}-second {Conference} on {Uncertainty} in {Artificial} {Intelligence}},
-	publisher = {PMLR},
-	author = {Cui, Xia and Huang, Ziyi and Abeynayake, Nishanthi Rupika},
-	month = aug,
-	year = {2026},
-	pages = {(In Press)},
+@InProceedings{pmlr-v337-cui26a,
+  title = 	 {Ensemble Diversity Optimization for Subjective Supervision},
+  author =       {Cui, Xia and Huang, Ziyi and Abeynayake, Nishanthi Rupika},
+  booktitle = 	 {Proceedings of the 42nd Conference on Uncertainty in Artificial Intelligence},
+  pages = 	 {1357--1377},
+  year = 	 {2026},
+  editor = 	 {Perković, Emilija and Malinsky, Daniel},
+  volume = 	 {337},
+  series = 	 {Proceedings of Machine Learning Research},
+  month = 	 {17--21 Aug},
+  publisher =    {PMLR},
+  pdf = 	 {https://raw.githubusercontent.com/mlresearch/v337/main/assets/cui26a/cui26a.pdf},
+  url = 	 {https://proceedings.mlr.press/v337/cui26a.html},
+  abstract = 	 {Subjective NLP tasks often exhibit systematic annotator disagreement, requiring models that represent uncertainty rather than collapse it. We introduce Ensemble Diversity Optimization (EDO), a prediction-space framework that jointly optimizes ensemble weights, effective cardinality, and calibration through a unified differentiable objective. EDO learns ensemble composition and size end-to-end via Gumbel–Softmax relaxation and incorporates a signed diversity regularizer, tuned on validation data, to steer optimization toward either preserving or suppressing disagreement. This regularization prevents ensemble collapse and enables controlled navigation of the utility–calibration trade-off. The framework integrates a soft F1 surrogate, class-weighted cross-entropy to address imbalance, and reliability-weighted diversity to regulate intra-ensemble variability. Experiments on four subjective text-classification benchmarks (ArMIS, ConvAbuse, HS-Brexit, MD-Agreement) show that EDO substantially improves probabilistic calibration, reducing cross-entropy (40–78% depending on baseline) and lowering Brier scores relative to Soft-CE, Soft-MD, Top-5 Voting, and WEL, while maintaining competitive F1 and better alignment with annotator distributions. These results demonstrate that jointly optimizing ensemble structure with a signed diversity regularizer provides an efficient, model-agnostic approach for modeling human subjectivity in supervised learning.}
 }
+
 ```
 
